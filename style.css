@@ -1,0 +1,101 @@
+:root {
+  --bg: #12151c;
+  --panel: #1c212b;
+  --line: #2c3340;
+  --text: #eef1f6;
+  --sub: #9aa4b5;
+  --accent: #e2b04a;
+  --good: #5cc98a;
+  --bad: #e76a6a;
+  --tap: 52px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 16px/1.55 system-ui, "Noto Sans JP", sans-serif;
+  padding: calc(env(safe-area-inset-top) + 64px) 0 calc(env(safe-area-inset-bottom) + 72px);
+  -webkit-tap-highlight-color: transparent;
+}
+button, input { font: inherit; color: inherit; }
+a { color: var(--accent); }
+
+/* ヘッダー：ロール切替 */
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: 10;
+  padding: calc(env(safe-area-inset-top) + 8px) 12px 8px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.role { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.role button {
+  height: 44px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); color: var(--sub); font-weight: 600;
+}
+.role button.on { background: var(--accent); color: #1a1a1a; border-color: var(--accent); }
+
+/* 下のタブ */
+.tabs {
+  position: fixed; inset: auto 0 0 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--panel); border-top: 1px solid var(--line);
+}
+.tabs a {
+  height: 60px; display: grid; place-items: center;
+  color: var(--sub); text-decoration: none; font-weight: 600;
+}
+.tabs a.on { color: var(--accent); }
+
+main { padding: 12px; max-width: 640px; margin: 0 auto; }
+h2 { font-size: 15px; color: var(--sub); margin: 18px 4px 8px; font-weight: 600; }
+
+/* 検索 */
+.search {
+  width: 100%; height: var(--tap); padding: 0 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  font-size: 18px;
+}
+.search:focus { outline: 2px solid var(--accent); }
+
+/* チャンピオンの格子 */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
+.champ {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 6px 2px; border: 0; border-radius: 10px; background: transparent;
+}
+.champ:active { background: var(--panel); }
+.champ img { width: 56px; height: 56px; border-radius: 10px; background: var(--panel); }
+.champ span { font-size: 11px; color: var(--sub); line-height: 1.2; text-align: center; word-break: keep-all; }
+.champ .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); }
+
+/* 対面カード */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+.vs { display: flex; align-items: center; gap: 12px; }
+.vs img { width: 64px; height: 64px; border-radius: 12px; }
+.vs .name { font-size: 22px; font-weight: 700; }
+.vs .tags { font-size: 13px; color: var(--sub); }
+.back { border: 0; background: none; color: var(--accent); padding: 8px 4px; font-weight: 600; }
+.diff { font-size: 28px; font-weight: 800; }
+.row { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row .k { color: var(--sub); font-size: 14px; }
+.empty { color: #5d6677; }
+.tip { font-size: 15px; }
+.note { font-size: 13px; color: var(--sub); }
+
+/* 試合中 */
+.sit { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sit button {
+  min-height: 64px; padding: 8px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--panel); font-weight: 700;
+}
+.sit button.on { border-color: var(--accent); color: var(--accent); }
+.choices { list-style: none; padding: 0; margin: 0; }
+.choices li { padding: 10px 0 10px 28px; position: relative; border-top: 1px solid var(--line); }
+.choices li:first-child { border-top: 0; }
+.choices li::before { content: "▸"; position: absolute; left: 6px; color: var(--accent); }
+
+/* ジャックスのスキル */
+.spell { display: grid; grid-template-columns: 48px 1fr; gap: 12px; }
+.spell img { width: 48px; height: 48px; border-radius: 8px; }
+.spell .meta { font-size: 13px; color: var(--sub); }
+.spell p { margin: 4px 0 0; font-size: 14px; }

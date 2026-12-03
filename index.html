@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12151c">
+  <title>ジャックスガイド</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="role" role="tablist" aria-label="ロール">
+      <button data-role="top" class="on">トップ</button>
+      <button data-role="jungle">ジャングル</button>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabs">
+    <a href="#/pick" data-tab="pick">相手</a>
+    <a href="#/game" data-tab="game">試合中</a>
+    <a href="#/jax" data-tab="jax">ジャックス</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

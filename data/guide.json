@@ -1,0 +1,88 @@
+{
+  "credit": {
+    "text": "レーン戦と中盤の考え方は Vallheim さんのジャックス解説をもとに要約しています。",
+    "links": [
+      {"label": "Vallheim 日本語ガイド", "url": "https://vallheim.gg/guide?lang=ja"},
+      {"label": "完全ガイド動画", "url": "https://youtu.be/LLre3G8mcaI"}
+    ]
+  },
+  "common": {
+    "top": [
+      "Darius","Garen","Fiora","Camille","Irelia","Riven","Renekton","Sett","Mordekaiser","Malphite",
+      "Ornn","Aatrox","Jayce","Teemo","Gnar","Gwen","KSante","Nasus","Volibear","Yorick",
+      "Kennen","Vayne","Quinn","Pantheon","Urgot","Trundle","Tryndamere","Shen","Kayle","Sion",
+      "Gangplank","Illaoi","Olaf","MonkeyKing","Yone","Yasuo","Ambessa","Chogath","DrMundo","Jax",
+      "Kled","Rumble","Singed","Vladimir","Warwick","Zac","Poppy","Gragas","Akali","Heimerdinger"
+    ],
+    "jungle": [
+      "LeeSin","Viego","Graves","Kindred","Khazix","Elise","Nidalee","Kayn","Hecarim","Vi",
+      "Warwick","Amumu","Sejuani","JarvanIV","XinZhao","Ekko","Shaco","Evelynn","Diana","Lillia",
+      "Belveth","Briar","Nocturne","MasterYi","Rammus","Zac","Ivern","Rengar","Talon","Udyr",
+      "Volibear","MonkeyKing","Skarner","Nunu","Naafiri","Jax","Fiddlesticks","Karthus","Shyvana"
+    ]
+  },
+  "situations": {
+    "top": [
+      {
+        "id": "lv1-3",
+        "label": "序盤 Lv1〜3",
+        "choices": [
+          "最初の3ウェーブで流れがほぼ決まる。ここは集中する",
+          "近接の相手ならLv1〜2から勝てることが多い",
+          "勝っているなら3ウェーブ目を押し込んで、ワードを置く・帰る・プレートを削るのどれかへ"
+        ]
+      },
+      {
+        "id": "lv3-6",
+        "label": "Lv3〜6",
+        "choices": [
+          "相手が大事なスキルを外した直後が戦うチャンス",
+          "相手のLv6が強いなら、自分から仕掛けずに待つ",
+          "E（カウンターストライク）はギリギリまで引っ張ってからスタンさせる"
+        ]
+      },
+      {
+        "id": "kill",
+        "label": "キルを取った",
+        "choices": [
+          "まず「このウェーブを押し込めるか？」だけ考える",
+          "押し込めたら、帰って買い物・プレートを削る・ワードを置くのどれか"
+        ]
+      },
+      {
+        "id": "losing",
+        "label": "負けている",
+        "choices": [
+          "無理に戦わない。CSを取ってアイテムの完成を待つ",
+          "敵がどこかに集まったら、反対側のレーンを押す"
+        ]
+      },
+      {
+        "id": "tower",
+        "label": "タワーを折った",
+        "choices": [
+          "次のトップのタワーを狙う",
+          "無理ならミッドへ行って手伝う",
+          "トップを押す → ミッド → トップ、を往復する"
+        ]
+      },
+      {
+        "id": "teamfight",
+        "label": "集団戦が起きそう",
+        "choices": [
+          "ボットの最初のタワーが残っている間は、トップに残ってウェーブを押す",
+          "ボットのタワーが折れたら、ミッドに寄って一緒に戦う"
+        ]
+      }
+    ],
+    "jungle": []
+  },
+  "typeTips": {
+    "Marksman": "遠距離の相手。序盤は近づくのが大変なので、Qで飛び込めるタイミング（相手のスキルを外した直後など）を待つ。",
+    "Mage": "スキル主体の相手。大事なスキルを外したら一気に詰める。",
+    "Tank": "硬い相手。序盤に倒しきるのは難しいので、CSとウェーブを優先する。",
+    "Fighter": "殴り合いが得意な相手。相手が強い時間を知って、強い時間には戦わない。",
+    "Assassin": "瞬間火力の相手。相手の飛び込みスキルにEを合わせる。",
+    "Support": "トップでは珍しい相手。何をしてくるかスキルを確認する。"
+  }
+}

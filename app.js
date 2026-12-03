@@ -1,0 +1,238 @@
+"use strict";
+
+const DD = "https://ddragon.leagueoflegends.com/cdn";
+const state = {
+  role: localStorage.getItem("role") || "top",
+  query: "",
+  situation: null,
+};
+let riot, guide, matchups, byId;
+
+/* ---------- 小さな道具 ---------- */
+
+const $ = (sel) => document.querySelector(sel);
+
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+
+const champImg = (id) => `${DD}/${riot.version}/img/champion/${id}.png`;
+
+// ひらがな → カタカナ、全角英数 → 半角、長音などのゆれを吸収
+function norm(s) {
+  return s
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
+    .replace(/[\s・＝=ー\-'.]/g, "");
+}
+
+function stripHtml(s) {
+  const d = document.createElement("div");
+  d.innerHTML = s.replace(/<br\s*\/?>/gi, "\n");
+  return d.textContent;
+}
+
+/* ---------- よく当たる相手（スマホ内に保存） ---------- */
+
+function history() {
+  try { return JSON.parse(localStorage.getItem("hist-" + state.role)) || {}; }
+  catch { return {}; }
+}
+function remember(id) {
+  const hst = history();
+  hst[id] = { n: (hst[id]?.n || 0) + 1, t: Date.now() };
+  localStorage.setItem("hist-" + state.role, JSON.stringify(hst));
+}
+
+/* ---------- 画面：相手を選ぶ ---------- */
+
+function champButton(c, mark) {
+  return h("button", { class: "champ", onclick: () => { location.hash = "#/vs/" + c.id; } },
+    h("img", { src: champImg(c.id), alt: "", loading: "lazy", width: 56, height: 56 }),
+    h("span", {}, c.name),
+    mark ? h("i", { class: "dot", title: "対策あり" }) : null,
+  );
+}
+
+function hasMatchup(id) { return Boolean(matchups[state.role]?.[id]); }
+
+function renderPick() {
+  const view = $("#view");
+  view.replaceChildren();
+
+  const input = h("input", {
+    class: "search", type: "search", placeholder: "相手の名前（ひらがなOK）",
+    autocomplete: "off", enterkeyhint: "go", value: state.query,
+  });
+  const results = h("div");
+  view.append(input, results);
+
+  const draw = () => {
+    results.replaceChildren();
+    const q = norm(state.query);
+    if (q) {
+      const hits = riot.champions.filter((c) => norm(c.name).includes(q) || norm(c.en).includes(q));
+      // 名前の先頭が一致するものを先に
+      hits.sort((a, b) => (norm(a.name).startsWith(q) ? 0 : 1) - (norm(b.name).startsWith(q) ? 0 : 1));
+      results.append(h("div", { class: "grid" }, hits.slice(0, 30).map((c) => champButton(c, hasMatchup(c.id)))));
+      if (!hits.length) results.append(h("p", { class: "note" }, "見つかりません"));
+      return;
+    }
+    const hst = history();
+    const recent = Object.entries(hst).sort((a, b) => b[1].n - a[1].n || b[1].t - a[1].t)
+      .map(([id]) => byId[id]).filter(Boolean).slice(0, 8);
+    if (recent.length) {
+      results.append(h("h2", {}, "よく当たる相手"),
+        h("div", { class: "grid" }, recent.map((c) => champButton(c, hasMatchup(c.id)))));
+    }
+    const common = guide.common[state.role].map((id) => byId[id]).filter(Boolean);
+    results.append(h("h2", {}, state.role === "top" ? "トップによく来る相手" : "よく見るジャングラー"),
+      h("div", { class: "grid" }, common.map((c) => champButton(c, hasMatchup(c.id)))));
+  };
+
+  input.addEventListener("input", () => { state.query = input.value; draw(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const first = results.querySelector(".champ");
+      if (first) first.click();
+    }
+  });
+  draw();
+}
+
+/* ---------- 画面：対面カード ---------- */
+
+function row(label, value) {
+  return h("div", { class: "row" },
+    h("div", { class: "k" }, label),
+    value ? h("div", { class: "tip" }, value) : h("div", { class: "empty" }, "未入力"));
+}
+
+function renderVs(id) {
+  const c = byId[id];
+  if (!c) { location.hash = "#/pick"; return; }
+  remember(id);
+  state.query = "";
+  const m = matchups[state.role]?.[id];
+  const view = $("#view");
+  const header = [
+    h("button", { class: "back", onclick: () => { location.hash = "#/pick"; } }, "← 相手を選び直す"),
+    h("div", { class: "card vs" },
+      h("img", { src: champImg(c.id), alt: "" }),
+      h("div", {},
+        h("div", { class: "name" }, c.name),
+        h("div", { class: "tags" }, state.role === "top" ? "トップの対面" : "相手のジャングラー")),
+      h("div", { style: "margin-left:auto;text-align:right" },
+        h("div", { class: "note" }, "難しさ"),
+        h("div", { class: "diff" }, m?.difficulty ? `${m.difficulty}/10` : "–"))),
+  ];
+
+  // 対策がまだ無い相手：空欄を並べず、タイプ別の目安を先に出す
+  if (!m) {
+    const tips = c.tags.map((t) => guide.typeTips[t]).filter(Boolean);
+    view.replaceChildren(...header,
+      h("h2", {}, "この相手の対策はまだ入っていません。タイプ別の目安："),
+      h("div", { class: "card" }, h("ul", { class: "choices" }, tips.map((t) => h("li", {}, t)))));
+    scrollTo(0, 0);
+    return;
+  }
+
+  view.replaceChildren(...header,
+    h("div", { class: "card" },
+      row("避けるスキル", m.avoid),
+      row("戦うチャンス", m.windows),
+      row("Lv1〜3", m.early),
+      row("Lv6以降", m.lv6)),
+    h("div", { class: "card" },
+      row("ルーン", m.runes),
+      row("最初の買い物", m.start),
+      row("スキル順", m.skills),
+      row("ビルド", m.build)),
+  );
+  if (m.notes) view.append(h("div", { class: "card" }, row("メモ", m.notes)));
+  if (m.video) view.append(h("div", { class: "card" }, h("a", { href: m.video, target: "_blank", rel: "noopener" }, "解説動画を開く")));
+  scrollTo(0, 0);
+}
+
+/* ---------- 画面：試合中 ---------- */
+
+function renderGame() {
+  const list = guide.situations[state.role];
+  const view = $("#view");
+  view.replaceChildren();
+  if (!list.length) {
+    view.append(h("div", { class: "card" }, h("p", { class: "note" }, "ジャングルの試合中の判断は、情報が届いたら追加します。")));
+    return;
+  }
+  const out = h("div");
+  const buttons = list.map((s) => h("button", {
+    class: state.situation === s.id ? "on" : "",
+    onclick: () => { state.situation = s.id; renderGame(); },
+  }, s.label));
+  view.append(h("h2", {}, "今の状況は？"), h("div", { class: "sit" }, buttons), out);
+
+  const cur = list.find((s) => s.id === state.situation);
+  if (cur) {
+    out.append(h("h2", {}, "考えること（どれを選ぶかは自分で）"),
+      h("div", { class: "card" }, h("ul", { class: "choices" }, cur.choices.map((t) => h("li", {}, t)))));
+  }
+  out.append(h("p", { class: "note" }, guide.credit.text, " ",
+    ...guide.credit.links.flatMap((l) => [h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label), " "])));
+}
+
+/* ---------- 画面：ジャックス ---------- */
+
+function renderJax() {
+  const view = $("#view");
+  view.replaceChildren(h("h2", {}, `ジャックスのスキル（パッチ ${riot.version}）`));
+  for (const s of riot.jax.spells) {
+    const meta = [s.key, s.cooldown && `CD ${s.cooldown}秒`, s.cost && s.cost !== "0" && `マナ ${s.cost}`]
+      .filter(Boolean).join("　");
+    view.append(h("div", { class: "card spell" },
+      h("img", { src: `${DD}/${riot.version}/img/${s.image}`, alt: "" }),
+      h("div", {}, h("b", {}, s.name), h("div", { class: "meta" }, meta), h("p", {}, stripHtml(s.text)))));
+  }
+}
+
+/* ---------- 切り替え ---------- */
+
+function route() {
+  const [, page, arg] = location.hash.split("/");
+  const tab = page === "vs" ? "pick" : (page || "pick");
+  document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
+  if (page === "vs") renderVs(arg);
+  else if (page === "game") renderGame();
+  else if (page === "jax") renderJax();
+  else renderPick();
+}
+
+function setRole(role) {
+  state.role = role;
+  state.situation = null;
+  localStorage.setItem("role", role);
+  document.querySelectorAll(".role button").forEach((b) => b.classList.toggle("on", b.dataset.role === role));
+  route();
+}
+
+async function start() {
+  const load = (p) => fetch(p).then((r) => r.json());
+  [riot, guide, matchups] = await Promise.all([load("data/riot.json"), load("data/guide.json"), load("data/matchups.json")]);
+  byId = Object.fromEntries(riot.champions.map((c) => [c.id, c]));
+  document.querySelectorAll(".role button").forEach((b) => b.addEventListener("click", () => setRole(b.dataset.role)));
+  addEventListener("hashchange", route);
+  setRole(state.role);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+}
+
+start();
