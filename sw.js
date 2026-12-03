@@ -1,11 +1,12 @@
 // 一度開けば、電波が弱くても即開くようにする。
 // アプリ本体とデータ：手元の保存分をすぐ出し、裏で最新に入れ替える。
 // Riotの画像：一度取ったら保存分を使う。
-const APP = "jax-app-v1";
+const APP = "jax-app-v2";
 const IMG = "jax-img-v1";
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "manifest.webmanifest",
   "data/riot.json", "data/guide.json", "data/matchups.json",
+  "data/lessons.json", "data/videos.json",
   "icons/icon-192.png", "icons/icon-512.png",
 ];
 

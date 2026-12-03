@@ -6,7 +6,7 @@ const state = {
   query: "",
   situation: null,
 };
-let riot, guide, matchups, byId;
+let riot, guide, matchups, lessons, videos, byId;
 
 /* ---------- 小さな道具 ---------- */
 
@@ -15,6 +15,7 @@ const $ = (sel) => document.querySelector(sel);
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
     if (k === "class") el.className = v;
     else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
     else el.setAttribute(k, v);
@@ -191,6 +192,138 @@ function renderGame() {
     ...guide.credit.links.flatMap((l) => [h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label), " "])));
 }
 
+/* ---------- 画面：学ぶ（操作カード／動画） ---------- */
+
+const learn = { mode: "cards", deck: 0, card: 0 };
+
+function renderLearn() {
+  const view = $("#view");
+  view.replaceChildren(
+    h("div", { class: "seg" },
+      h("button", { class: learn.mode === "cards" ? "on" : "", onclick: () => { learn.mode = "cards"; renderLearn(); } }, "操作のきほん"),
+      h("button", { class: learn.mode === "video" ? "on" : "", onclick: () => { learn.mode = "video"; renderLearn(); } }, "動画を見る")),
+  );
+  if (learn.mode === "cards") renderCards(view);
+  else renderVideo(view);
+}
+
+function doneSet() {
+  try { return new Set(JSON.parse(localStorage.getItem("lessons-done")) || []); }
+  catch { return new Set(); }
+}
+
+function renderCards(view) {
+  const deck = lessons.decks[learn.deck];
+  const n = deck.cards.length;
+  learn.card = Math.max(0, Math.min(n - 1, learn.card));
+  const c = deck.cards[learn.card];
+  const key = `${deck.id}:${learn.card}`;
+  const done = doneSet();
+  const go = (d) => { learn.card += d; renderLearn(); };
+
+  const card = h("div", { class: "lesson" },
+    h("div", { class: "keys" }, c.keys.map((k) => k === "+" ? h("span", { class: "plus" }, "+") : h("kbd", {}, k))),
+    h("div", { class: "ltitle" }, c.title),
+    h("p", { class: "what" }, c.what),
+    h("div", { class: "why" }, h("b", {}, "なぜ？ "), c.why),
+    h("div", { class: "try" }, h("b", {}, "やってみる "), c.try),
+  );
+
+  // 左右スワイプでめくる
+  let x0 = null;
+  card.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  card.addEventListener("touchend", (e) => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (dx < -50 && learn.card < n - 1) go(1);
+    if (dx > 50 && learn.card > 0) go(-1);
+  });
+
+  view.append(card,
+    h("div", { class: "dots" }, deck.cards.map((_, i) => h("i", {
+      class: (i === learn.card ? "cur " : "") + (done.has(`${deck.id}:${i}`) ? "done" : ""),
+    }))),
+    h("div", { class: "pager" },
+      h("button", { disabled: learn.card === 0 ? "" : null, onclick: () => go(-1) }, "←"),
+      h("button", {
+        class: done.has(key) ? "ok on" : "ok",
+        onclick: () => {
+          done.has(key) ? done.delete(key) : done.add(key);
+          localStorage.setItem("lessons-done", JSON.stringify([...done]));
+          if (done.has(key) && learn.card < n - 1) go(1); else renderLearn();
+        },
+      }, done.has(key) ? "できた ✓" : "できた"),
+      h("button", { disabled: learn.card === n - 1 ? "" : null, onclick: () => go(1) }, "→")),
+  );
+}
+
+/* 動画：わからなかった場所を時間つきで貯めて、あとで一緒に見る */
+
+let ytReady = null;
+function loadYouTube() {
+  if (!ytReady) {
+    ytReady = new Promise((res) => {
+      window.onYouTubeIframeAPIReady = res;
+      document.head.append(h("script", { src: "https://www.youtube.com/iframe_api" }));
+    });
+  }
+  return ytReady;
+}
+
+const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+
+function questions() {
+  try { return JSON.parse(localStorage.getItem("video-q")) || []; }
+  catch { return []; }
+}
+
+function renderVideo(view) {
+  const v = videos.videos[0];
+  const box = h("div", { class: "player" }, h("div", { id: "yt" }));
+  const list = h("div");
+  let player = null;
+
+  const drawList = () => {
+    list.replaceChildren();
+    if (v.points.length) {
+      list.append(h("h2", {}, "見るところ"),
+        h("div", { class: "card" }, h("ul", { class: "choices" }, v.points.map((p) =>
+          h("li", { onclick: () => player?.seekTo(p.t, true) }, h("b", {}, fmt(p.t) + " "), p.text, p.why ? h("div", { class: "note" }, "なぜ？ " + p.why) : null)))));
+    }
+    const qs = questions().filter((q) => q.v === v.id);
+    list.append(h("h2", {}, `わからなかった場所（${qs.length}）`));
+    if (!qs.length) {
+      list.append(h("p", { class: "note" }, "動画を見ていて「なんで？」と思ったら、上のボタンを押す。時間が残るので、あとで兄ちゃんと一緒にそこだけ見られる。"));
+    } else {
+      list.append(h("div", { class: "card" }, h("ul", { class: "choices" }, qs.map((q) =>
+        h("li", { class: "q" },
+          h("button", { class: "linkish", onclick: () => player?.seekTo(Math.max(0, q.t - 5), true) }, "▶ " + fmt(q.t)),
+          h("button", { class: "linkish del", onclick: () => {
+            localStorage.setItem("video-q", JSON.stringify(questions().filter((x) => !(x.v === q.v && x.t === q.t))));
+            drawList();
+          } }, "消す"))))));
+    }
+  };
+
+  const ask = h("button", { class: "ask", onclick: () => {
+    if (!player?.getCurrentTime) return;
+    const t = Math.floor(player.getCurrentTime());
+    const qs = questions();
+    if (!qs.some((q) => q.v === v.id && q.t === t)) qs.push({ v: v.id, t });
+    qs.sort((a, b) => a.t - b.t);
+    localStorage.setItem("video-q", JSON.stringify(qs));
+    drawList();
+  } }, "？ ここがわからない");
+
+  view.append(h("div", { class: "vtitle" }, v.title), box, ask, list);
+  drawList();
+  loadYouTube().then(() => {
+    if (!document.getElementById("yt")) return;
+    player = new YT.Player("yt", { videoId: v.id, playerVars: { playsinline: 1, rel: 0 } });
+  });
+}
+
 /* ---------- 画面：ジャックス ---------- */
 
 function renderJax() {
@@ -214,6 +347,7 @@ function route() {
   if (page === "vs") renderVs(arg);
   else if (page === "game") renderGame();
   else if (page === "jax") renderJax();
+  else if (page === "learn") renderLearn();
   else renderPick();
 }
 
@@ -227,12 +361,18 @@ function setRole(role) {
 
 async function start() {
   const load = (p) => fetch(p).then((r) => r.json());
-  [riot, guide, matchups] = await Promise.all([load("data/riot.json"), load("data/guide.json"), load("data/matchups.json")]);
+  [riot, guide, matchups, lessons, videos] = await Promise.all(
+    ["riot", "guide", "matchups", "lessons", "videos"].map((n) => load(`data/${n}.json`)));
   byId = Object.fromEntries(riot.champions.map((c) => [c.id, c]));
   document.querySelectorAll(".role button").forEach((b) => b.addEventListener("click", () => setRole(b.dataset.role)));
   addEventListener("hashchange", route);
   setRole(state.role);
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  if ("serviceWorker" in navigator) {
+    // 新しい版が入ったら一度だけ読み直す
+    const had = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) location.reload(); });
+    navigator.serviceWorker.register("sw.js");
+  }
 }
 
 start();
