@@ -95,10 +95,10 @@ h2 { font-size: 15px; color: var(--sub); margin: 18px 4px 8px; font-weight: 600;
 .choices li::before { content: "▸"; position: absolute; left: 6px; color: var(--accent); }
 
 /* 学ぶ：切替 */
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-bottom: 10px; }
 .seg button {
-  height: 40px; border-radius: 10px; border: 1px solid var(--line);
-  background: transparent; color: var(--sub); font-weight: 600;
+  height: 40px; padding: 0 2px; border-radius: 10px; border: 1px solid var(--line);
+  background: transparent; color: var(--sub); font-weight: 600; font-size: 14px; white-space: nowrap;
 }
 .seg button.on { color: var(--text); background: var(--panel); border-color: var(--accent); }
 
@@ -158,3 +158,14 @@ kbd {
 .spell img { width: 48px; height: 48px; border-radius: 8px; }
 .spell .meta { font-size: 13px; color: var(--sub); }
 .spell p { margin: 4px 0 0; font-size: 14px; }
+
+/* ルーンとビルド：絵で見せる */
+.btitle { font-weight: 700; margin-bottom: 8px; }
+.icons { display: flex; flex-wrap: wrap; gap: 8px; }
+.icon { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.icon img { width: 44px; height: 44px; border-radius: 8px; background: #000; }
+.icon span { font-size: 10px; line-height: 1.2; color: var(--sub); text-align: center; }
+.build .note { margin: 8px 0 0; }
+.opt { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.opt:first-of-type { border-top: 0; }
+.when { font-size: 14px; }

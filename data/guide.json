@@ -1,52 +1,148 @@
 {
   "credit": {
-    "text": "レーン戦と中盤の考え方は Vallheim さんのジャックス解説をもとに要約しています。",
+    "text": "中身は Paul Vickers さん（NAチャレンジャーのジャックス使い）の完全ガイド動画を、自分の言葉で短くまとめたものです。",
     "links": [
-      {"label": "Vallheim 日本語ガイド", "url": "https://vallheim.gg/guide?lang=ja"},
-      {"label": "完全ガイド動画", "url": "https://youtu.be/LLre3G8mcaI"}
+      {
+        "label": "Paul Vickers のガイド動画",
+        "url": "https://youtu.be/ptOuMk7BaWk"
+      }
     ]
   },
   "common": {
     "top": [
-      "Darius","Garen","Fiora","Camille","Irelia","Riven","Renekton","Sett","Mordekaiser","Malphite",
-      "Ornn","Aatrox","Jayce","Teemo","Gnar","Gwen","KSante","Nasus","Volibear","Yorick",
-      "Kennen","Vayne","Quinn","Pantheon","Urgot","Trundle","Tryndamere","Shen","Kayle","Sion",
-      "Gangplank","Illaoi","Olaf","MonkeyKing","Yone","Yasuo","Ambessa","Chogath","DrMundo","Jax",
-      "Kled","Rumble","Singed","Vladimir","Warwick","Zac","Poppy","Gragas","Akali","Heimerdinger"
+      "Darius",
+      "Garen",
+      "Fiora",
+      "Camille",
+      "Irelia",
+      "Riven",
+      "Renekton",
+      "Sett",
+      "Mordekaiser",
+      "Malphite",
+      "Ornn",
+      "Aatrox",
+      "Jayce",
+      "Teemo",
+      "Gnar",
+      "Gwen",
+      "KSante",
+      "Nasus",
+      "Volibear",
+      "Yorick",
+      "Kennen",
+      "Vayne",
+      "Quinn",
+      "Pantheon",
+      "Urgot",
+      "Trundle",
+      "Tryndamere",
+      "Shen",
+      "Kayle",
+      "Sion",
+      "Gangplank",
+      "Illaoi",
+      "Olaf",
+      "MonkeyKing",
+      "Yone",
+      "Yasuo",
+      "Ambessa",
+      "Chogath",
+      "DrMundo",
+      "Jax",
+      "Kled",
+      "Rumble",
+      "Singed",
+      "Vladimir",
+      "Warwick",
+      "Zac",
+      "Poppy",
+      "Gragas",
+      "Akali",
+      "Heimerdinger"
     ],
     "jungle": [
-      "LeeSin","Viego","Graves","Kindred","Khazix","Elise","Nidalee","Kayn","Hecarim","Vi",
-      "Warwick","Amumu","Sejuani","JarvanIV","XinZhao","Ekko","Shaco","Evelynn","Diana","Lillia",
-      "Belveth","Briar","Nocturne","MasterYi","Rammus","Zac","Ivern","Rengar","Talon","Udyr",
-      "Volibear","MonkeyKing","Skarner","Nunu","Naafiri","Jax","Fiddlesticks","Karthus","Shyvana"
+      "LeeSin",
+      "Viego",
+      "Graves",
+      "Kindred",
+      "Khazix",
+      "Elise",
+      "Nidalee",
+      "Kayn",
+      "Hecarim",
+      "Vi",
+      "Warwick",
+      "Amumu",
+      "Sejuani",
+      "JarvanIV",
+      "XinZhao",
+      "Ekko",
+      "Shaco",
+      "Evelynn",
+      "Diana",
+      "Lillia",
+      "Belveth",
+      "Briar",
+      "Nocturne",
+      "MasterYi",
+      "Rammus",
+      "Zac",
+      "Ivern",
+      "Rengar",
+      "Talon",
+      "Udyr",
+      "Volibear",
+      "MonkeyKing",
+      "Skarner",
+      "Nunu",
+      "Naafiri",
+      "Jax",
+      "Fiddlesticks",
+      "Karthus",
+      "Shyvana"
     ]
   },
   "situations": {
     "top": [
       {
-        "id": "lv1-3",
-        "label": "序盤 Lv1〜3",
+        "id": "lv1",
+        "label": "Lv1 スタート",
         "choices": [
-          "最初の3ウェーブで流れがほぼ決まる。ここは集中する",
-          "近接の相手ならLv1〜2から勝てることが多い",
-          "勝っているなら3ウェーブ目を押し込んで、ワードを置く・帰る・プレートを削るのどれかへ"
+          "まず相手を見る。ヨネ・ヤスオ・リヴェン・ダリウス・セトなど「Lv1で殴り合いが強い相手」か？",
+          "強い相手なら：前に出ない。ウェーブを押させて、CSだけ拾ってダメージを受けない",
+          "勝てる相手なら：ミニオン同士がぶつかる所に立つ。相手が殴ってきたらE（ミニオンに殴られるほどEが強くなる）",
+          "Lv2になる瞬間（1ウェーブ目全部＋次の近接ミニオン1匹）にQを覚えて飛び込む"
         ]
       },
       {
-        "id": "lv3-6",
-        "label": "Lv3〜6",
+        "id": "lv2-4",
+        "label": "Lv2〜4",
         "choices": [
-          "相手が大事なスキルを外した直後が戦うチャンス",
-          "相手のLv6が強いなら、自分から仕掛けずに待つ",
-          "E（カウンターストライク）はギリギリまで引っ張ってからスタンさせる"
+          "殴り合いは短く：Q → 殴る → W → 下がる。長く殴り合わない",
+          "押し込まれたウェーブが自分のタワー前に戻ってきたら、そこが戦う場所",
+          "仕掛ける前に、ミニオンを殴ってレベルを相手と揃える",
+          "前後に小さく動いて誘う。相手が前に出すぎたらQ"
+        ]
+      },
+      {
+        "id": "recall",
+        "label": "帰りたい",
+        "choices": [
+          "大砲ミニオンの4ウェーブ目を押し込むまでは帰らない（できればLv4まで）",
+          "押し込んでから帰る。目安は700ゴールド前後（シーンが買える）",
+          "帰ったらテレポートですぐ戻る",
+          "テレポートが無い時は、タワーのプレートを欲張らない。押したらすぐ帰る",
+          "体力が少なくてもTPが残っているなら、ウェーブを全部取ってから帰るのもあり"
         ]
       },
       {
         "id": "kill",
         "label": "キルを取った",
         "choices": [
-          "まず「このウェーブを押し込めるか？」だけ考える",
-          "押し込めたら、帰って買い物・プレートを削る・ワードを置くのどれか"
+          "まずウェーブを押し込む（相手がいない間にタワーを殴る）",
+          "押し込んだら：帰る・プレートを削る・ワードを置くのどれか",
+          "相手のフラッシュやテレポートが無い時間は攻めどき"
         ]
       },
       {
@@ -54,24 +150,38 @@
         "label": "負けている",
         "choices": [
           "無理に戦わない。CSを取ってアイテムの完成を待つ",
-          "敵がどこかに集まったら、反対側のレーンを押す"
+          "Eが切れている時は戦わない。Eが戻ってから",
+          "死なないことが一番。ワードを置いて、ジャングラーの奇襲に気をつける"
         ]
       },
       {
-        "id": "tower",
-        "label": "タワーを折った",
+        "id": "ahead",
+        "label": "勝っている・タワーを折った",
         "choices": [
-          "次のトップのタワーを狙う",
-          "無理ならミッドへ行って手伝う",
-          "トップを押す → ミッド → トップ、を往復する"
+          "サイドのウェーブを押し込む。相手トップはそれを取りにタワー下へ行くしかない",
+          "その間に自分はジャングルへ消える：敵のジャングルを取る・ミッドの横から入る・ヘラルドを取る",
+          "相手が中盤でプロキシ（ミニオンを奥で取る）しに来たら、逃がさない",
+          "敵が見えない時は「こっちに来てるかも」。死ぬのが一番まずい"
+        ]
+      },
+      {
+        "id": "objective",
+        "label": "ドラゴン・バロンが近い",
+        "choices": [
+          "次に出るオブジェクトの反対側にいる（バロンが次ならボット側、ドラゴンが次ならトップ側）",
+          "グラブが出る頃は、ウェーブをゆっくり押しておいてから手伝いに行く",
+          "負けそうな集団戦はしない。バロン1回では負けない。反対側で別のものを取る"
         ]
       },
       {
         "id": "teamfight",
-        "label": "集団戦が起きそう",
+        "label": "集団戦",
         "choices": [
-          "ボットの最初のタワーが残っている間は、トップに残ってウェーブを押す",
-          "ボットのタワーが折れたら、ミッドに寄って一緒に戦う"
+          "有利なら前に出続ける。スタンを当てて、敵の攻撃を引き受ける",
+          "Rは早めに使う",
+          "Qで前の敵に飛び → フラッシュで後ろの敵（ADC）へ、もある",
+          "Eが切れて死にそうならゾーニャで固まって、Eが戻るのを待つ",
+          "逃げる時はQで植物・ワード・味方・ミニオンへ飛ぶ"
         ]
       }
     ],
@@ -80,9 +190,173 @@
   "typeTips": {
     "Marksman": "遠距離の相手。序盤は近づくのが大変なので、Qで飛び込めるタイミング（相手のスキルを外した直後など）を待つ。",
     "Mage": "スキル主体の相手。大事なスキルを外したら一気に詰める。",
-    "Tank": "硬い相手。序盤に倒しきるのは難しいので、CSとウェーブを優先する。",
+    "Tank": "硬い相手（マルファイト・サイオンなど）。序盤のジャックスはタンクに勝てる。長めに殴り合ってウェーブをずっと押す。タンクはタワー下でCSを取るのが苦手。",
     "Fighter": "殴り合いが得意な相手。相手が強い時間を知って、強い時間には戦わない。",
     "Assassin": "瞬間火力の相手。相手の飛び込みスキルにEを合わせる。",
     "Support": "トップでは珍しい相手。何をしてくるかスキルを確認する。"
+  },
+  "build": {
+    "credit": "Paul Vickers さんのガイド（パッチ表記は動画時点）をもとにまとめたもの。",
+    "url": "https://youtu.be/ptOuMk7BaWk?t=47",
+    "sections": [
+      {
+        "title": "サモナースペル",
+        "items": [
+          "Flash",
+          "Teleport"
+        ],
+        "note": "毎試合これ。テレポートで帰ってもすぐ戻れる。"
+      },
+      {
+        "title": "ルーン",
+        "items": [
+          "Grasp of the Undying",
+          "Demolish",
+          "Second Wind",
+          "Overgrowth",
+          "Biscuit Delivery",
+          "Cosmic Insight"
+        ],
+        "note": "毎試合これで大丈夫。握撃は短い殴り合いで体力が増えていく。宇宙の英知でテレポートが早く戻る。"
+      },
+      {
+        "title": "最初に買う",
+        "items": [
+          "Doran's Shield",
+          "Refillable Potion"
+        ]
+      },
+      {
+        "title": "1回目に帰ったとき",
+        "options": [
+          {
+            "items": [
+              "Sheen",
+              "Refillable Potion"
+            ],
+            "when": "シーンが買えるならこれ"
+          },
+          {
+            "items": [
+              "Ruby Crystal",
+              "Refillable Potion"
+            ],
+            "when": "足りない時（ロングソードでもいい）。ポーションは毎回買う"
+          }
+        ]
+      },
+      {
+        "title": "1個目（毎試合）",
+        "items": [
+          "Trinity Force"
+        ]
+      },
+      {
+        "title": "靴",
+        "options": [
+          {
+            "items": [
+              "Plated Steelcaps"
+            ],
+            "when": "相手に物理（殴る系）が多い"
+          },
+          {
+            "items": [
+              "Mercury's Treads"
+            ],
+            "when": "相手にスタンなどの妨害がとても多い"
+          },
+          {
+            "items": [
+              "Ionian Boots of Lucidity",
+              "Negatron Cloak"
+            ],
+            "when": "魔法が多いけど妨害は少ない"
+          },
+          {
+            "items": [
+              "Boots of Swiftness"
+            ],
+            "when": "足を遅くする技が多い"
+          }
+        ]
+      },
+      {
+        "title": "2個目",
+        "options": [
+          {
+            "items": [
+              "Sundered Sky"
+            ],
+            "when": "基本はこれ。回復できて長く生き残れる"
+          },
+          {
+            "items": [
+              "Spear of Shojin"
+            ],
+            "when": "殴ってくる相手が多い（トリンダメアなど）"
+          },
+          {
+            "items": [
+              "Titanic Hydra",
+              "Hullbreaker"
+            ],
+            "when": "一人でサイドを押し続けたい試合"
+          },
+          {
+            "items": [
+              "Riftmaker"
+            ],
+            "when": "アーマーを積む硬い相手（マルファイト・サイオン）"
+          }
+        ]
+      },
+      {
+        "title": "ほぼ毎回",
+        "items": [
+          "Zhonya's Hourglass"
+        ],
+        "note": "固まっている間にEが戻る。1回の戦いでEを2回使えるようになる。"
+      },
+      {
+        "title": "そのあと（足りないもの）",
+        "options": [
+          {
+            "items": [
+              "Sterak's Gage"
+            ],
+            "when": "まとめて殴られて溶ける"
+          },
+          {
+            "items": [
+              "Frozen Heart"
+            ],
+            "when": "殴ってくる相手が多い"
+          },
+          {
+            "items": [
+              "Kaenic Rookern"
+            ],
+            "when": "魔法の瞬間火力が痛い"
+          },
+          {
+            "items": [
+              "Wit's End",
+              "Unending Despair"
+            ],
+            "when": "魔法の相手が多い / 長い集団戦"
+          }
+        ]
+      },
+      {
+        "title": "下のランクの別案（殴り合い大好きな相手）",
+        "items": [
+          "Ignite",
+          "Lethal Tempo",
+          "Doran's Blade"
+        ],
+        "note": "ワーウィック・オラフなど全部殴り合いで来る相手に。迷ったら上の基本でいい。"
+      }
+    ]
   }
 }

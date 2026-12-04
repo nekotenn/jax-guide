@@ -149,20 +149,19 @@ function renderVs(id) {
     return;
   }
 
-  view.replaceChildren(...header,
-    h("div", { class: "card" },
-      row("避けるスキル", m.avoid),
-      row("戦うチャンス", m.windows),
-      row("Lv1〜3", m.early),
-      row("Lv6以降", m.lv6)),
-    h("div", { class: "card" },
-      row("ルーン", m.runes),
-      row("最初の買い物", m.start),
-      row("スキル順", m.skills),
-      row("ビルド", m.build)),
-  );
-  if (m.notes) view.append(h("div", { class: "card" }, row("メモ", m.notes)));
-  if (m.video) view.append(h("div", { class: "card" }, h("a", { href: m.video, target: "_blank", rel: "noopener" }, "解説動画を開く")));
+  // 入っている項目だけ出す（空欄の「未入力」を並べない）
+  const block = (pairs) => {
+    const rows = pairs.filter(([, v]) => v).map(([k, v]) => row(k, v));
+    return rows.length ? h("div", { class: "card" }, rows) : null;
+  };
+  view.replaceChildren(...header, ...[
+    block([["ひとことで", m.plan], ["避けるスキル", m.avoid], ["戦うチャンス", m.windows],
+      ["Lv1〜3", m.early], ["Lv6以降", m.lv6]]),
+    block([["ルーン", m.runes], ["最初の買い物", m.start], ["スキル順", m.skills], ["ビルド", m.build]]),
+    block([["メモ", m.notes]]),
+    m.video ? h("div", { class: "card" }, h("a", { href: m.video, target: "_blank", rel: "noopener" },
+      "▶ " + (m.videoLabel || "解説動画を開く"))) : null,
+  ].filter(Boolean));
   scrollTo(0, 0);
 }
 
@@ -198,10 +197,13 @@ const learn = { mode: "cards", deck: 0, card: 0 };
 
 function renderLearn() {
   const view = $("#view");
+  const pick = (mode, deck) => () => { learn.mode = mode; learn.deck = deck; learn.card = 0; renderLearn(); };
   view.replaceChildren(
     h("div", { class: "seg" },
-      h("button", { class: learn.mode === "cards" ? "on" : "", onclick: () => { learn.mode = "cards"; renderLearn(); } }, "操作のきほん"),
-      h("button", { class: learn.mode === "video" ? "on" : "", onclick: () => { learn.mode = "video"; renderLearn(); } }, "動画を見る")),
+      ...lessons.decks.map((d, i) => h("button", {
+        class: learn.mode === "cards" && learn.deck === i ? "on" : "", onclick: pick("cards", i),
+      }, d.short || d.title)),
+      h("button", { class: learn.mode === "video" ? "on" : "", onclick: pick("video", learn.deck) }, "動画")),
   );
   if (learn.mode === "cards") renderCards(view);
   else renderVideo(view);
@@ -222,7 +224,7 @@ function renderCards(view) {
   const go = (d) => { learn.card += d; renderLearn(); };
 
   const card = h("div", { class: "lesson" },
-    h("div", { class: "keys" }, c.keys.map((k) => k === "+" ? h("span", { class: "plus" }, "+") : h("kbd", {}, k))),
+    h("div", { class: "keys" }, c.keys.map((k) => k === "+" || k === "→" ? h("span", { class: "plus" }, k) : h("kbd", {}, k))),
     h("div", { class: "ltitle" }, c.title),
     h("p", { class: "what" }, c.what),
     h("div", { class: "why" }, h("b", {}, "なぜ？ "), c.why),
@@ -316,7 +318,8 @@ function renderVideo(view) {
     drawList();
   } }, "？ ここがわからない");
 
-  view.append(h("div", { class: "vtitle" }, v.title), box, ask, list);
+  view.append(h("div", { class: "vtitle" }, v.title),
+    v.note ? h("p", { class: "note" }, v.note) : null, box, ask, list);
   drawList();
   loadYouTube().then(() => {
     if (!document.getElementById("yt")) return;
@@ -326,9 +329,28 @@ function renderVideo(view) {
 
 /* ---------- 画面：ジャックス ---------- */
 
+function icon(name) {
+  const it = riot.icons[name];
+  if (!it) return h("span", { class: "icon" }, name);
+  return h("span", { class: "icon" }, h("img", { src: `${DD}/${it.img}`, alt: "" }), h("span", {}, it.name));
+}
+
 function renderJax() {
   const view = $("#view");
-  view.replaceChildren(h("h2", {}, `ジャックスのスキル（パッチ ${riot.version}）`));
+  const b = guide.build;
+  view.replaceChildren(h("h2", {}, "ルーンとビルド（迷ったらこれ）"));
+  for (const s of b.sections) {
+    view.append(h("div", { class: "card build" },
+      h("div", { class: "btitle" }, s.title),
+      s.items ? h("div", { class: "icons" }, s.items.map(icon)) : null,
+      s.note ? h("p", { class: "note" }, s.note) : null,
+      ...(s.options || []).map((o) => h("div", { class: "opt" },
+        h("div", { class: "icons" }, o.items.map(icon)),
+        h("div", { class: "when" }, o.when)))));
+  }
+  view.append(h("p", { class: "note" }, b.credit, " ",
+    h("a", { href: b.url, target: "_blank", rel: "noopener" }, "動画")));
+  view.append(h("h2", {}, `ジャックスのスキル（パッチ ${riot.version}）`));
   for (const s of riot.jax.spells) {
     const meta = [s.key, s.cooldown && `CD ${s.cooldown}秒`, s.cost && s.cost !== "0" && `マナ ${s.cost}`]
       .filter(Boolean).join("　");
