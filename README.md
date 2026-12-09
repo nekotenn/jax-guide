@@ -18,7 +18,7 @@
 | `data/guide.json` | 状況ボタン、よく来る相手、タイプ別の目安 | 手で編集 |
 | `data/matchups.json` | 対面ごとの対策 | 手で編集 |
 
-`data/matchups.json` の書き方（キーは Riot のチャンピオン ID。空の項目は「未入力」と出る）:
+`data/matchups.json` の書き方（キーは Riot のチャンピオン ID。空の項目は「まだ」と薄く出る。difficulty は 1〜10 で、楽・ふつう・きつい・かなりきつい の色になる）:
 
 ```json
 {

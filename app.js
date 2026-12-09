@@ -117,7 +117,24 @@ function renderPick() {
 function row(label, value) {
   return h("div", { class: "row" },
     h("div", { class: "k" }, label),
-    value ? h("div", { class: "tip" }, value) : h("div", { class: "empty" }, "未入力"));
+    value ? h("div", { class: "tip" }, value) : h("div", { class: "empty" }, "まだ"));
+}
+
+// 難しさ（1〜10）を、色と短い言葉にする。入っていなければ「まだ」と薄く出す
+function diffLevel(n) {
+  const v = Number(n);
+  if (!v || v < 1) return { cls: "d-none", word: "まだ", num: "" };
+  if (v <= 3) return { cls: "d-easy", word: "楽", num: `${v}/10` };
+  if (v <= 6) return { cls: "d-mid", word: "ふつう", num: `${v}/10` };
+  if (v <= 8) return { cls: "d-hard", word: "きつい", num: `${v}/10` };
+  return { cls: "d-max", word: "かなりきつい", num: `${v}/10` };
+}
+
+function diffBadge(n) {
+  const d = diffLevel(n);
+  return h("div", { class: `diff ${d.cls}` },
+    h("div", { class: "word" }, d.word),
+    d.num ? h("div", { class: "num" }, d.num) : null);
 }
 
 function renderVs(id) {
@@ -136,7 +153,7 @@ function renderVs(id) {
         h("div", { class: "tags" }, state.role === "top" ? "トップの対面" : "相手のジャングラー")),
       h("div", { style: "margin-left:auto;text-align:right" },
         h("div", { class: "note" }, "難しさ"),
-        h("div", { class: "diff" }, m?.difficulty ? `${m.difficulty}/10` : "–"))),
+        diffBadge(m?.difficulty))),
   ];
 
   // 対策がまだ無い相手：空欄を並べず、タイプ別の目安を先に出す

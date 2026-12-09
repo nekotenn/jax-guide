@@ -74,7 +74,15 @@ h2 { font-size: 15px; color: var(--sub); margin: 18px 4px 8px; font-weight: 600;
 .vs .name { font-size: 22px; font-weight: 700; }
 .vs .tags { font-size: 13px; color: var(--sub); }
 .back { border: 0; background: none; color: var(--accent); padding: 8px 4px; font-weight: 600; }
-.diff { font-size: 28px; font-weight: 800; }
+.diff { display: inline-block; min-width: 4.5em; padding: 6px 10px; border-radius: 10px; text-align: center; border: 1px solid var(--line); }
+.diff .word { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.diff .num { font-size: 12px; opacity: .85; }
+.diff.d-easy { background: #1f3a2b; border-color: var(--good); color: var(--good); }
+.diff.d-mid { background: #3a3220; border-color: var(--accent); color: var(--accent); }
+.diff.d-hard { background: #3d2a1e; border-color: #ef9248; color: #ef9248; }
+.diff.d-max { background: #3d1f22; border-color: var(--bad); color: var(--bad); }
+.diff.d-none { color: #5d6677; }
+.diff.d-none .word { font-size: 16px; font-weight: 600; }
 .row { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
 .row:first-child { border-top: 0; }
 .row .k { color: var(--sub); font-size: 14px; }

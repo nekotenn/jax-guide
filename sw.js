@@ -1,7 +1,7 @@
 // 一度開けば、電波が弱くても即開くようにする。
 // アプリ本体とデータ：手元の保存分をすぐ出し、裏で最新に入れ替える。
 // Riotの画像：一度取ったら保存分を使う。
-const APP = "jax-app-v4";
+const APP = "jax-app-v5";
 const IMG = "jax-img-v1";
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "manifest.webmanifest",
