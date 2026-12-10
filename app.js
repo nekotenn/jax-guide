@@ -58,15 +58,30 @@ function remember(id) {
 
 /* ---------- 画面：相手を選ぶ ---------- */
 
-function champButton(c, mark) {
+// 対面カードに出る項目（README の書き方と同じ並び）。一覧の「5/11」はこの数で数える
+const FIELDS = ["plan", "avoid", "windows", "early", "lv6", "runes", "start", "skills", "build", "notes", "video"];
+
+function filled(id) {
+  const m = matchups[state.role]?.[id];
+  if (!m) return 0;
+  return FIELDS.filter((k) => String(m[k] ?? "").trim()).length;
+}
+
+// 対策がどれだけ書いてあるかを小さく出す。0 なら何も出さない
+function fillMark(id) {
+  const n = filled(id);
+  if (!n) return null;
+  const cls = n >= 8 ? "fill full" : n >= 4 ? "fill mid" : "fill low";
+  return h("i", { class: cls, title: `対策 ${n}/${FIELDS.length} 項目` }, `${n}/${FIELDS.length}`);
+}
+
+function champButton(c) {
   return h("button", { class: "champ", onclick: () => { location.hash = "#/vs/" + c.id; } },
     h("img", { src: champImg(c.id), alt: "", loading: "lazy", width: 56, height: 56 }),
     h("span", {}, c.name),
-    mark ? h("i", { class: "dot", title: "対策あり" }) : null,
+    fillMark(c.id),
   );
 }
-
-function hasMatchup(id) { return Boolean(matchups[state.role]?.[id]); }
 
 function renderPick() {
   const view = $("#view");
@@ -86,7 +101,7 @@ function renderPick() {
       const hits = riot.champions.filter((c) => norm(c.name).includes(q) || norm(c.en).includes(q));
       // 名前の先頭が一致するものを先に
       hits.sort((a, b) => (norm(a.name).startsWith(q) ? 0 : 1) - (norm(b.name).startsWith(q) ? 0 : 1));
-      results.append(h("div", { class: "grid" }, hits.slice(0, 30).map((c) => champButton(c, hasMatchup(c.id)))));
+      results.append(h("div", { class: "grid" }, hits.slice(0, 30).map((c) => champButton(c))));
       if (!hits.length) results.append(h("p", { class: "note" }, "見つかりません"));
       return;
     }
@@ -95,11 +110,11 @@ function renderPick() {
       .map(([id]) => byId[id]).filter(Boolean).slice(0, 8);
     if (recent.length) {
       results.append(h("h2", {}, "よく当たる相手"),
-        h("div", { class: "grid" }, recent.map((c) => champButton(c, hasMatchup(c.id)))));
+        h("div", { class: "grid" }, recent.map((c) => champButton(c))));
     }
     const common = guide.common[state.role].map((id) => byId[id]).filter(Boolean);
     results.append(h("h2", {}, state.role === "top" ? "トップによく来る相手" : "よく見るジャングラー"),
-      h("div", { class: "grid" }, common.map((c) => champButton(c, hasMatchup(c.id)))));
+      h("div", { class: "grid" }, common.map((c) => champButton(c))));
   };
 
   input.addEventListener("input", () => { state.query = input.value; draw(); });
