@@ -65,7 +65,10 @@ h2 { font-size: 15px; color: var(--sub); margin: 18px 4px 8px; font-weight: 600;
 .champ:active { background: var(--panel); }
 .champ img { width: 56px; height: 56px; border-radius: 10px; background: var(--panel); }
 .champ span { font-size: 11px; color: var(--sub); line-height: 1.2; text-align: center; word-break: keep-all; }
-.champ .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); }
+.champ .fill { font-style: normal; font-size: 10px; font-weight: 700; line-height: 1; padding: 2px 5px; border-radius: 6px; border: 1px solid currentColor; }
+.champ .fill.low { color: var(--sub); }
+.champ .fill.mid { color: var(--accent); }
+.champ .fill.full { color: var(--good); }
 
 /* 対面カード */
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
