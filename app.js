@@ -204,6 +204,10 @@ function renderGame() {
     out.append(h("h2", {}, "考えること（どれを選ぶかは自分で）"),
       h("div", { class: "card" }, h("ul", { class: "choices" }, cur.choices.map((t) => h("li", {}, t)))));
   }
+  if (state.role === "jungle" && guide.jungleNote) {
+    out.append(h("p", { class: "note" }, guide.jungleNote));
+    return;
+  }
   out.append(h("p", { class: "note" }, guide.credit.text, " ",
     ...guide.credit.links.flatMap((l) => [h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label), " "])));
 }
